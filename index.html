@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>专注番茄钟</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4fbf7;color:#17352a;display:grid;place-items:center;min-height:100vh;margin:0}
+main{background:#fff;padding:40px;border-radius:24px;box-shadow:0 16px 50px #0002;text-align:center;width:min(420px,90vw)}
+#time{font-size:72px;font-weight:800;margin:20px}
+button{border:0;border-radius:999px;padding:12px 22px;margin:6px;background:#18a058;color:#fff;cursor:pointer;font-size:16px}
+button.secondary{background:#e7f3ec;color:#17352a}
+#bar{height:10px;background:#e7f3ec;border-radius:99px;overflow:hidden}
+#fill{height:100%;background:#18a058;width:0}
+</style>
+</head>
+<body>
+<main>
+<h1>专注番茄钟</h1>
+<p>为开发者设计的 25 分钟专注计时工具</p>
+<div>
+<button class="secondary" onclick="setMode(25)">专注 25 分钟</button>
+<button class="secondary" onclick="setMode(5)">休息 5 分钟</button>
+</div>
+<div id="time">25:00</div>
+<div id="bar"><div id="fill"></div></div>
+<p id="status">准备开始</p>
+<button id="toggle" onclick="toggle()">开始</button>
+<button class="secondary" onclick="reset()">重置</button>
+</main>
+<script>
+let total=25*60,left=total,timer=null;
+const time=document.getElementById('time'),fill=document.getElementById('fill'),status=document.getElementById('status'),toggleBtn=document.getElementById('toggle');
+function render(){time.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');fill.style.width=((total-left)/total*100)+'%';}
+function setMode(min){total=left=min*60;stop();status.textContent=min===25?'专注模式':'休息模式';render();}
+function stop(){clearInterval(timer);timer=null;toggleBtn.textContent='开始';}
+function toggle(){if(timer){stop();status.textContent='已暂停';return;}toggleBtn.textContent='暂停';status.textContent='进行中';timer=setInterval(()=>{left--;render();if(left<=0){stop();status.textContent='时间到，休息一下吧！';alert('时间到！');}},1000);}
+function reset(){left=total;stop();status.textContent='准备开始';render();}
+render();
+</script>
+</body>
+</html>
